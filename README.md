@@ -20,7 +20,7 @@ Requires [Nextflow](https://www.nextflow.io/) ≥ 24.04 and a container runtime 
 git clone https://github.com/bahlolab/nf-cavalier.git
 
 # 2. Set up annotation reference data (writes a populated nextflow.config)
-nextflow run nf-cavalier/setup_anno/setup_anno.nf \
+nextflow run ./nf-cavalier/setup_anno/setup_anno.nf \
     --resource_dir ./cavalier_refdata \
     --config_out   ./nextflow.config
 
@@ -36,10 +36,12 @@ params {
 EOF
 
 # 4. Run the pipeline
-nextflow run nf-cavalier -resume
+nextflow run ./nf-cavalier -resume
 ```
 
 Bahlolab users can skip step 2 and run with `-profile bahlolab`.
+
+> **Note:** either run these commands from the directory where you ran `git clone`, or provide the full path.
 
 See [docs/usage.md](docs/usage.md) for the full guide, including the input file formats (alignments TSV, gene lists, pedigree).
 
