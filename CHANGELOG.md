@@ -1,6 +1,14 @@
 # Changelog: nf-cavalier
 <!--- https://keepachangelog.com/en/1.0.0/ --->
 
+## [26.12.0](https://github.com/bahlolab/nf-cavalier/releases/tag/26.12.0) - 2 Dec 2026
+### Fixed
+- `setup_anno`: `GNOMAD_CONCAT` failed its tbi sanity check because
+  `bcftools concat --write-index` writes an empty index in bcftools 1.21
+  ([samtools/bcftools#2246](https://github.com/samtools/bcftools/issues/2246)); the
+  index is now built with a separate `bcftools index -t` step
+  ([#46](https://github.com/bahlolab/nf-cavalier/issues/46))
+
 ## [26.06.0](https://github.com/bahlolab/nf-cavalier/releases/tag/26.06.0) - 29 Jun 2026
 Major rewrite ("nf-cavalier v2"): the flat `nf/` process layout is replaced by a
 modular DSL2 pipeline, with joint short/structural variant analysis, automated
