@@ -43,7 +43,11 @@ process GNOMAD_CONCAT {
     script:
     """
     ls in/*.vcf.gz | sort -V > files.txt
-    bcftools concat --threads $task.cpus -Oz -f files.txt -o joint_sites_4.1.vcf.gz --write-index=tbi
+    bcftools concat --threads $task.cpus -Oz -f files.txt -o joint_sites_4.1.vcf.gz
+
+    # Index separately: bcftools <=1.21 'concat --write-index' writes an empty index
+    # (samtools/bcftools#2246, fixed in later releases)
+    bcftools index -f -t --threads $task.cpus joint_sites_4.1.vcf.gz
 
     # sanity check the index: random query against chr1:100000 must return exactly one record
     N=\$(bcftools view -H joint_sites_4.1.vcf.gz chr1:100000 | wc -l)
