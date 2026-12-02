@@ -89,7 +89,7 @@ When editing or adding pipeline code, match the existing patterns:
 ## Configuration
 
 All parameters and process resource/container labels are in [nextflow.config](nextflow.config);
-[profiles.config](profiles.config) defines the `bahlolab` profile (preconfigured cache paths);
+[profiles.config](profiles.config) defines the `docker`/`singularity`/`apptainer` container-runtime profiles and the `bahlolab` profile (preconfigured cache paths);
 [nextflow_schema.json](nextflow_schema.json) describes the params for validation. Notable groups:
 
 - Primary I/O: `short_vcf`, `struc_vcf`, `alignments`, `ped`, `lists`, `outdir`.

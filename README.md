@@ -13,14 +13,14 @@ Nextflow pipeline for singleton and family-based candidate variant reporting bas
 
 ## Quick start
 
-Requires [Nextflow](https://www.nextflow.io/) ≥ 24.04 and a container runtime (Docker / Singularity / Apptainer).
+Requires [Nextflow](https://www.nextflow.io/) ≥ 24.04 and a container runtime (Docker / Singularity / Apptainer). All tools run in containers, so nothing else needs installing; see [Profiles](docs/usage.md#profiles) for enabling a runtime.
 
 ```bash
 # 1. Clone the pipeline
 git clone https://github.com/bahlolab/nf-cavalier.git
 
 # 2. Set up annotation reference data (writes a populated nextflow.config)
-nextflow run ./nf-cavalier/setup_anno/setup_anno.nf \
+nextflow run ./nf-cavalier/setup_anno/setup_anno.nf -profile docker \
     --resource_dir ./cavalier_refdata \
     --config_out   ./nextflow.config
 
@@ -36,10 +36,10 @@ params {
 EOF
 
 # 4. Run the pipeline
-nextflow run ./nf-cavalier -resume
+nextflow run ./nf-cavalier -resume -profile docker
 ```
 
-Bahlolab users can skip step 2 and run with `-profile bahlolab`.
+Use `-profile docker`, `singularity` or `apptainer` to match your container runtime, unless you already enable one in your own Nextflow config (see [Profiles](docs/usage.md#profiles)). Bahlolab users can skip step 2 and run with `-profile bahlolab`.
 
 > **Note:** either run these commands from the directory where you ran `git clone`, or provide the full path.
 

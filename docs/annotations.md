@@ -5,9 +5,9 @@ nf-cavalier annotates variants with VEP (plus several plugins), vcfanno (gnomAD,
 ## Annotation Setup (`setup_anno`)
 A separate workflow under [`setup_anno/`](../setup_anno/) automates retrieval and preprocessing of (almost) all required reference annotation data for GRCh38, and writes a populated `nextflow.config` ready for the main pipeline.
 
-Basic invocation:
+Basic invocation (use `-profile docker`, `singularity` or `apptainer` unless your Nextflow config already enables a runtime; see [Profiles](usage.md#profiles)):
 ```
-nextflow run /PATH/TO/nf-cavalier/setup_anno/setup_anno.nf \
+nextflow run /PATH/TO/nf-cavalier/setup_anno/setup_anno.nf -profile docker \
     --resource_dir ./cavalier_refdata \
     --config_out   ./nextflow.config
 ```
