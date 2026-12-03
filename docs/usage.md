@@ -2,7 +2,8 @@
 
 ## Prerequisites
 * [Nextflow](https://www.nextflow.io/) >= 24.04
-* A container runtime: [Docker](https://www.docker.com/), [Singularity](https://sylabs.io/singularity/) or [Apptainer](https://apptainer.org/)
+* A container runtime: [Docker](https://www.docker.com/), [Singularity](https://sylabs.io/singularity/) or [Apptainer](https://apptainer.org/). All tools run in containers that Nextflow pulls automatically, so nothing else needs installing. Enable a runtime with a [profile](#profiles) or in your own Nextflow config.
+* Internet access, to pull container images, download reference data with `setup_anno`, and fetch web-hosted gene lists (e.g. PanelApp, HGNC)
 
 ## Installation
 Clone the repository:
@@ -25,15 +26,25 @@ git clone https://github.com/bahlolab/nf-cavalier.git
     }
     ```
     See [Input files](#input-files) below for the formats expected for `alignments`, `lists`, and `ped`.
-4. **Run the pipeline**:
+4. **Run the pipeline**, selecting a container runtime profile if your Nextflow config doesn't already enable one (see [Profiles](#profiles)):
     ```
-    nextflow run /PATH/TO/nf-cavalier -resume
+    nextflow run /PATH/TO/nf-cavalier -resume -profile docker
     ```
 
-## Bahlolab users
-Bahlolab users do not need to download annotation sources; use the preconfigured profile:
+## Profiles
+Profiles are selected with Nextflow's `-profile` option and defined in [profiles.config](../profiles.config). Tools run inside containers, so a container runtime must be enabled. Either select one of the runtime profiles below, or enable it yourself in your own Nextflow configuration (e.g. `~/.nextflow/config` or your run's `nextflow.config`), in which case no runtime profile is needed. Without a runtime enabled by either route, processes run on the host and the tools will not be found.
+
+| Profile | Effect |
+|---------|--------|
+| `docker` | Run containers with Docker |
+| `singularity` | Run containers with Singularity (`autoMounts` enabled) |
+| `apptainer` | Run containers with Apptainer (`autoMounts` enabled) |
+| `bahlolab` | WEHI/Bahlolab only, preconfigured annotation cache paths |
+
+Profiles can be combined with commas, and the same runtime profiles work for `setup_anno`:
 ```
-nextflow run /PATH/TO/nf-cavalier -resume -profile bahlolab
+nextflow run /PATH/TO/nf-cavalier -resume -profile singularity
+nextflow run /PATH/TO/nf-cavalier/setup_anno/setup_anno.nf -profile docker --resource_dir ./cavalier_refdata --config_out ./nextflow.config
 ```
 
 ## Test dataset
