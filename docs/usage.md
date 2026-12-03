@@ -39,18 +39,12 @@ Profiles are selected with Nextflow's `-profile` option and defined in [profiles
 | `docker` | Run containers with Docker |
 | `singularity` | Run containers with Singularity (`autoMounts` enabled) |
 | `apptainer` | Run containers with Apptainer (`autoMounts` enabled) |
-| `bahlolab` | WEHI/Bahlolab preconfigured annotation cache paths (does not select a container runtime; Bahlolab sets this in `~/.nextflow/config`) |
+| `bahlolab` | WEHI/Bahlolab only, preconfigured annotation cache paths |
 
 Profiles can be combined with commas, and the same runtime profiles work for `setup_anno`:
 ```
 nextflow run /PATH/TO/nf-cavalier -resume -profile singularity
 nextflow run /PATH/TO/nf-cavalier/setup_anno/setup_anno.nf -profile docker --resource_dir ./cavalier_refdata --config_out ./nextflow.config
-```
-
-### Bahlolab users
-Bahlolab users do not need to download annotation sources or choose a container runtime (already set in `~/.nextflow/config`); use the preconfigured profile:
-```
-nextflow run /PATH/TO/nf-cavalier -resume -profile bahlolab
 ```
 
 ## Test dataset
