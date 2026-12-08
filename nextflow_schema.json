@@ -517,6 +517,20 @@
                     "description": "Fields to include in structural variant slides. Must contain a DEFAULT key."
                 }
             }
+        },
+        "advanced_options": {
+            "title": "Advanced options",
+            "type": "object",
+            "description": "Rarely need changing.",
+            "properties": {
+                "igv_max_node_chromes": {
+                    "type": "integer",
+                    "default": 20,
+                    "minimum": 1,
+                    "description": "Maximum number of concurrent headless Chrome instances (IGV_TO_PNG tasks) allowed per node. Tasks wait for a free slot, giving up after 10 minutes. Halved on each task retry.",
+                    "hidden": true
+                }
+            }
         }
     },
     "allOf": [
@@ -528,6 +542,7 @@
         { "$ref": "#/definitions/filtering_short" },
         { "$ref": "#/definitions/struc_variant_options" },
         { "$ref": "#/definitions/filtering_struc" },
-        { "$ref": "#/definitions/reporting" }
+        { "$ref": "#/definitions/reporting" },
+        { "$ref": "#/definitions/advanced_options" }
     ]
 }

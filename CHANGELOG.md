@@ -1,6 +1,20 @@
 # Changelog: nf-cavalier
 <!--- https://keepachangelog.com/en/1.0.0/ --->
 
+## Unreleased
+### Fixed
+- `IGV_TO_PNG`: screenshots could fail with puppeteer `Runtime.callFunctionOn timed out` when many
+  tasks were packed onto one node. `export_igv_png.js` now recovers per variant (relaunches Chrome
+  with exponential backoff, up to 4 attempts), uses the lighter headless shell by default (falls
+  back to new headless if unavailable), kills the whole Chrome process group on forced close, and
+  logs per-variant timing/load to help diagnose contention
+### Added
+- `igv_max_node_chromes` (default `20`): per-node cap on concurrent headless Chrome instances;
+  extra `IGV_TO_PNG` tasks wait (up to 10 minutes) for a free slot. The limit is halved on each
+  task retry (20, 10, 5, ...)
+### Changed
+- `IGV_TO_PNG` `maxForks` raised from 25 to 40, since the per-node cap now bounds per-node load
+
 ## [26.12.0](https://github.com/bahlolab/nf-cavalier/releases/tag/26.12.0) - 2 Dec 2026
 ### Fixed
 - `setup_anno`: `GNOMAD_CONCAT` failed its tbi sanity check because

@@ -167,6 +167,17 @@ Structural variants follow the same dominant/recessive × population/cohort freq
 
 </details>
 
+<details>
+<summary><b>Advanced</b></summary>
+
+Rarely need changing.
+
+| Parameter | Default | Description |
+|-----------|---------|-------------|
+| `igv_max_node_chromes` | `20` | Maximum concurrent headless Chrome instances (`IGV_TO_PNG` tasks) per node; extra tasks wait up to 10 minutes for a free slot. Halved on each task retry (20, 10, 5, …) |
+
+</details>
+
 ---
 
 > [Home](../README.md) &ensp;·&ensp; [Usage](usage.md) &ensp;·&ensp; [Annotations](annotations.md) &ensp;·&ensp; **Parameters** &ensp;·&ensp; [Output](output.md) &ensp;·&ensp; [Test Dataset](test_dataset.md)
