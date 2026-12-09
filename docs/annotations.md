@@ -18,6 +18,25 @@ Each asset can be opted-out with the corresponding `--skip_<asset>` flag. Skippe
 
 Skip flags: `skip_ref_fasta`, `skip_vep_cache`, `skip_alphamissense`, `skip_revel`, `skip_utr_annotator`, `skip_gnomad`, `skip_cadd`, `skip_clinvar`, `skip_svafotate`, `skip_ref_gene`, `skip_somalier`.
 
+### Storage requirements
+Approximate final size of the reference data written to `--resource_dir` (rounded):
+
+| Source | Size |
+|--------|------|
+| VEP cache (Ensembl 115) | ~110 GB |
+| CADD v1.7 (SNV) | ~80 GB |
+| gnomAD joint v4.1 (slimmed) | ~9 GB |
+| Reference genome (FASTA, `.fai`, `.dict`) | ~3 GB |
+| CADD v1.7 (indel) | ~1 GB |
+| AlphaMissense | ~0.6 GB |
+| REVEL | ~0.6 GB |
+| SVAFotate | ~0.5 GB |
+| ClinVar, somalier, UTRannotator, ref_gene, IGV ideogram | <0.5 GB combined |
+| **Total (`setup_anno`)** | **~205 GB** |
+| SpliceAI (manual download, see [below](#spliceai-manual)) | ~90 GB |
+
+Allow extra free space while the workflow runs: the VEP cache tarball, the per-chromosome gnomAD files and the REVEL archive are held temporarily, so peak usage is higher than the final total. Skipping assets with `--skip_<asset>` reduces the requirement accordingly.
+
 ## Per-source download notes
 If you prefer to source files manually (or `setup_anno` was opted out of an asset), follow the per-source instructions below. The parameter names listed under each source match the ones in [parameters.md](parameters.md).
 

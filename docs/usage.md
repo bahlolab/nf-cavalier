@@ -13,7 +13,7 @@ git clone https://github.com/bahlolab/nf-cavalier.git
 
 ## Running the pipeline
 1. Create and navigate to a run working directory.
-2. **Set up reference data** — either run the included [`setup_anno`](annotations.md#annotation-setup-setup_anno) workflow (recommended) or download files manually using the per-source notes in [annotations.md](annotations.md).
+2. **Set up reference data** — either run the included [`setup_anno`](annotations.md#annotation-setup-setup_anno) workflow (recommended) or download files manually using the per-source notes in [annotations.md](annotations.md). Allow roughly 205 GB of disk for `setup_anno` (plus ~90 GB if you add SpliceAI) — see [storage requirements](annotations.md#storage-requirements).
 3. **Create a configuration file** named `nextflow.config` in the run directory — see [parameters.md](parameters.md) for all options. Minimal example:
     ```nextflow
     params {
